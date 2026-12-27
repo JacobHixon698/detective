@@ -1,0 +1,928 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Clue Solver: Free Clue &amp; Cluedo Coach, Odds and Notes</title>
+<meta name="description" content="Free Clue (Cluedo) coach. Log each turn and it tells you which room to go to, what to guess, which card to show and when to accuse. No sign-up.">
+<link rel="canonical" href="https://detective.hixon.me/">
+<meta name="theme-color" content="#e4ece8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b1b17" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Clue Solver: Free Clue &amp; Cluedo Coach, Odds and Notes">
+<meta property="og:description" content="Free Clue (Cluedo) coach. Log each turn and it tells you which room to go to, what to guess, which card to show and when to accuse. No sign-up.">
+<meta property="og:url" content="https://detective.hixon.me/">
+<meta property="og:image" content="https://detective.hixon.me/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Clue Solver","url":"https://detective.hixon.me/","description":"Free Clue (Cluedo) coach. Log each turn and it tells you which room to go to, what to guess, which card to show and when to accuse. No sign-up.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<!-- Display font: Josefin Sans, SIL Open Font License 1.1 -->
+<style>
+@font-face{font-family:Josefin;font-weight:700;font-display:swap;src:url(data:font/woff2;base64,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) format("woff2")}
+:root{color-scheme:light;--bg:#e4ece8;--card:#fbfdfc;--ink:#10261f;--ink2:#48605a;--line:rgba(16,38,31,.16);--fill:#dbe6e1;--felt:#0e5a47;--on:#fff;--brass:#7d5200;--brassbg:#f8dc94;--brassln:#c48a12;--red:#a3232a;--redbg:#f9e0df;--case:#0d4437;--glass:rgba(251,253,252,.86);--h1:#d5e9e1;--h2:#a5d1c1;--h3:#6bb39d;--h4:#1f7a62}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0b1b17;--card:#142b25;--ink:#eaf3ef;--ink2:#a6bbb3;--line:rgba(234,243,239,.16);--fill:#203f36;--felt:#74d6b8;--on:#06221a;--brass:#f4c962;--brassbg:#4b3810;--brassln:#e0aa3a;--red:#ffa19b;--redbg:#4a1f20;--case:#0f3c31;--glass:rgba(20,43,37,.88);--h1:#1b3a32;--h2:#25584a;--h3:#33806b;--h4:#7fdcc0}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0b1b17;--card:#142b25;--ink:#eaf3ef;--ink2:#a6bbb3;--line:rgba(234,243,239,.16);--fill:#203f36;--felt:#74d6b8;--on:#06221a;--brass:#f4c962;--brassbg:#4b3810;--brassln:#e0aa3a;--red:#ffa19b;--redbg:#4a1f20;--case:#0f3c31;--glass:rgba(20,43,37,.88);--h1:#1b3a32;--h2:#25584a;--h3:#33806b;--h4:#7fdcc0}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.0625rem/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+h1,h2,.say,.slot b,.room b,.big{font-family:Josefin,"Avenir Next",Futura,sans-serif;font-weight:700;line-height:1.15;letter-spacing:-.005em}
+h1{font-size:1.75rem;margin:0}h2{font-size:1.25rem;margin:28px 0 10px}h3{font-size:.9375rem;font-weight:600;margin:18px 0 8px}
+p{margin:0}.dim{color:var(--ink2)}.sm{font-size:.9375rem}
+main{max-width:1080px;margin:auto;padding:calc(env(safe-area-inset-top) + 14px) 16px calc(env(safe-area-inset-bottom) + 104px)}
+button,input,select{font:inherit;color:inherit}
+button{border:0;border-radius:12px;min-height:44px;padding:8px 14px;background:var(--fill);cursor:pointer;font-weight:600;touch-action:manipulation}
+button:active{opacity:.75}button:disabled{opacity:.45}
+:focus-visible{outline:3px solid var(--brassln);outline-offset:2px}
+.go{background:var(--felt);color:var(--on);width:100%;min-height:54px;font-size:1.125rem}
+.link{background:none;color:var(--felt);padding:8px 4px}
+.bar{display:flex;align-items:center;gap:8px;margin-bottom:12px}.bar h1{flex:1}
+input,select{background:var(--fill);border:0;border-radius:10px;min-height:44px;padding:0 12px;min-width:0}
+
+/* the case so far */
+.case{background:var(--case);color:#fff;border-radius:16px;padding:14px 14px 12px}
+.slots{display:grid;align-items:start;grid-template-columns:repeat(3,1fr);gap:0}
+.slot{padding:0 10px;min-width:0}.slot+.slot{border-left:1px solid rgba(255,255,255,.22)}
+.slot:first-child{padding-left:2px}
+.slot small{display:block;color:#bfd8cf;font-size:.8125rem}.slot b{display:block;font-size:1.0625rem;margin:4px 0 2px}
+.slot span{font-variant-numeric:tabular-nums;font-weight:700;color:#ffd978}
+.verdict{margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,.22);font-size:.9375rem}
+.accuse{background:var(--brassbg);color:var(--ink);border:2px solid var(--brassln);border-radius:16px;padding:16px;margin-top:12px}
+.accuse .say{font-size:1.5rem;margin:4px 0 8px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.pair .go{min-height:48px;font-size:1rem}
+
+/* whose turn */
+.order{display:flex;gap:6px;overflow-x:auto;margin:14px -16px 0;padding:3px 16px;scrollbar-width:none}
+.order button{flex:0 0 auto;border-radius:999px;font-weight:500;background:none;box-shadow:inset 0 0 0 1px var(--line)}
+.order button[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:700;box-shadow:none}
+.order .out{text-decoration:line-through;color:var(--ink2)}
+
+.play{display:grid;gap:14px;margin-top:14px;grid-template-columns:minmax(0,1fr)}
+.panel{background:var(--card);border-radius:16px;padding:18px 16px}
+.panel>h3:first-child{margin-top:0}
+.say{font-size:1.625rem;margin:0 0 8px;text-wrap:balance}
+.why{color:var(--ink2);margin-bottom:14px}
+.news{background:var(--brassbg);border-radius:14px;padding:12px 14px;margin-top:12px}
+.news ul{margin:4px 0 0;padding-left:20px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{font-weight:500}
+.chips button[aria-pressed=true]{background:var(--felt);color:var(--on);font-weight:700}
+.chips .best{box-shadow:inset 0 0 0 2px var(--brassln)}
+.pad{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}.pad button{padding:0;font-variant-numeric:tabular-nums}
+.pad button[aria-pressed=true]{background:var(--felt);color:var(--on)}
+.foot{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:12px}
+.alt{display:block;width:100%;text-align:left;margin-top:8px;font-weight:500}
+.alt small{display:block;color:var(--ink2);font-size:.875rem}
+.tip{border:2px solid var(--brassln);border-radius:12px;padding:12px 14px;margin-top:14px}
+
+/* the house: laid out like the floor plan */
+.house{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(12,minmax(31px,auto));gap:6px}
+.room{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;text-align:left;gap:3px;padding:8px 9px 12px;border-radius:8px;background:var(--fill);font-weight:500;min-width:0;overflow:hidden}
+.room b{font-size:1rem;overflow-wrap:anywhere}.room small{font-size:.8125rem;line-height:1.2;color:var(--ink2)}
+.room i{position:absolute;left:0;bottom:0;height:5px;background:var(--felt)}
+.room.best{background:var(--brassbg);box-shadow:inset 0 0 0 3px var(--brassln)}.room.best small{color:var(--ink)}
+.room.far:not(.best){opacity:1;background:none;box-shadow:inset 0 0 0 1px var(--line)}
+.room .pin{align-self:flex-start;background:var(--ink);color:var(--bg);border-radius:5px;padding:1px 6px;font-size:.8125rem;font-weight:700}
+.stairs{display:flex;flex-direction:column;justify-content:center;text-align:center;padding:8px;font-size:.875rem;color:var(--ink2);gap:4px}
+.stairs .big{font-size:2.5rem;color:var(--ink)}
+.key{margin-top:10px;font-size:.875rem;color:var(--ink2)}
+
+/* notes */
+.scroll{overflow-x:auto;background:var(--card);border-radius:16px;padding-bottom:6px}
+table{border-collapse:separate;border-spacing:3px 2px;width:100%;font-size:.9375rem}
+th,td{text-align:center;padding:0;white-space:nowrap}
+thead th{font-size:.8125rem;padding:12px 4px 6px;font-weight:600;max-width:72px;overflow:hidden;text-overflow:ellipsis}
+tbody th{text-align:left;font-weight:500;position:sticky;left:0;background:var(--card);padding:0 8px 0 14px}
+.sec th{font-family:Josefin,Futura,sans-serif;font-weight:700;font-size:1.0625rem;padding-top:16px}
+td span{display:grid;place-items:center;min-width:46px;height:32px;border-radius:6px;font-size:.8125rem;font-variant-numeric:tabular-nums}
+.h0{color:var(--ink2)}.h1{background:var(--h1)}.h2{background:var(--h2)}.h3{background:var(--h3)}.h4{background:var(--h4);color:var(--on);font-weight:700}
+:root .h3{color:var(--ink)}
+.has{background:var(--ink);color:var(--bg);font-weight:700}.env.has{background:var(--brassln);color:#201400}
+tr.gone tbody th,tr.done th{color:var(--ink2)}
+
+.rows{background:var(--card);border-radius:16px;overflow:hidden}
+.row{display:flex;align-items:center;gap:12px;justify-content:space-between;padding:12px 16px;min-height:52px}
+.row+.row{border-top:1px solid var(--line)}.row>div{min-width:0;flex:1}
+.meter{height:8px;border-radius:4px;background:var(--fill);overflow:hidden;margin:8px 0}.meter i{display:block;height:100%;background:var(--felt)}.meter.hot i{background:var(--red)}
+.tag{font-weight:700}.tag.hot{color:var(--red)}
+.x{min-width:44px;padding:0}
+.bars{display:flex;align-items:flex-end;gap:2px;height:130px}
+.bars button{flex:1;min-width:0;height:100%;padding:0;background:none;display:flex;align-items:flex-end;justify-content:center;border-radius:4px}
+.bars i{display:block;width:100%;max-width:28px;min-height:3px;background:var(--felt);border-radius:4px 4px 0 0}
+.bars button[aria-pressed=true] i{background:var(--brassln)}
+
+nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 10px);width:min(94vw,420px);display:flex;gap:2px;padding:4px;border-radius:20px;background:var(--glass);backdrop-filter:blur(20px) saturate(170%);-webkit-backdrop-filter:blur(20px) saturate(170%);border:1px solid var(--line);z-index:5}
+nav button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:52px;padding:0;border-radius:16px;background:none;color:var(--ink2);font-size:.8125rem;position:relative}
+nav button[aria-current]{background:var(--fill);color:var(--ink)}
+nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.dot{position:absolute;top:5px;right:calc(50% - 20px);width:9px;height:9px;border-radius:50%;background:var(--red)}
+#toast{position:fixed;left:16px;right:16px;bottom:calc(env(safe-area-inset-bottom) + 84px);max-width:460px;margin:auto;background:var(--ink);color:var(--bg);padding:10px 10px 10px 16px;border-radius:14px;z-index:6;display:flex;align-items:center;gap:12px;font-size:.9375rem}
+#toast:empty{display:none}#toast span{flex:1}#toast button{background:none;color:inherit;text-decoration:underline}
+dialog{border:0;border-radius:18px;background:var(--card);color:var(--ink);padding:20px;width:min(92vw,400px)}dialog::backdrop{background:rgba(0,0,0,.5)}
+
+.setup{max-width:680px;margin:auto}.setup .row input[data-name]{width:100%}
+.step{display:flex;align-items:center;gap:4px}.step output{min-width:2ch;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}.step button{min-width:44px;padding:0}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:3px;background:var(--fill);padding:3px;border-radius:12px}
+.seg button{background:none;border-radius:9px;font-weight:500;font-size:.9375rem;padding:6px 8px}.seg button[aria-pressed=true]{background:var(--card);font-weight:700;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.err{color:var(--red);font-weight:600;margin:12px 0}
+details{margin-top:12px}summary{min-height:44px;display:flex;align-items:center;font-weight:600;color:var(--felt);cursor:pointer}
+@media(min-width:900px){
+ main{padding-left:32px;padding-right:32px}body.on main{margin-left:max(200px,calc(50% - 440px));width:min(1080px,calc(100% - 200px));margin-right:auto}
+ nav{left:0;top:0;bottom:0;transform:none;width:200px;flex-direction:column;border-radius:0;border-width:0 1px 0 0;padding:20px 12px}
+ nav button{flex:none;flex-direction:row;justify-content:flex-start;gap:12px;padding:0 14px;font-size:1.0625rem;border-radius:12px;min-height:46px}.dot{top:18px;right:14px}
+ .play.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}#toast{bottom:20px}.order{margin-inline:0;padding-inline:3px}
+}
+@media(max-width:480px){.slot{padding:0 7px}.slot b{font-size:.96875rem;letter-spacing:-.015em}.room{padding-inline:7px 4px}.room b{font-size:.90625rem;letter-spacing:-.02em}td span{min-width:40px}thead th{max-width:60px;padding-inline:2px}tbody th{padding:0 4px 0 12px}table{font-size:.875rem;border-spacing:2px}}
+@media(prefers-reduced-transparency:reduce){nav{background:var(--card);backdrop-filter:none}}
+</style>
+</head>
+<body>
+<noscript><p style="padding:16px">Clue Solver needs JavaScript turned on to run.</p></noscript>
+<main id="app"></main>
+<nav id="tabs" aria-label="Views" hidden>
+<button data-tab="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4l14 8-14 8z"/></svg>Play</button>
+<button data-tab="notes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5zM9 8h6M9 12h6M9 16h4"/></svg>Notes</button>
+<button data-tab="rivals"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 3.500-6 8-6s8 2 8 6"/></svg>Rivals<span class="dot" id="hot" hidden aria-label="A rival is getting close"></span></button>
+<button data-tab="history"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v5l3 2M4 12a8 8 0 1 0 2.500-5.800L4 8.500M4 4v4.500h4.500"/></svg>History</button>
+</nav>
+<div id="toast" role="status"></div>
+<dialog id="dlg"></dialog>
+<script>
+const CATS=[
+ ["Suspects",["Miss Scarlet","Colonel Mustard","Mrs. White","Mr. Green","Mrs. Peacock","Professor Plum"]],
+ ["Weapons",["Candlestick","Dagger","Lead Pipe","Revolver","Rope","Wrench"]],
+ ["Rooms",["Kitchen","Ballroom","Conservatory","Dining Room","Billiard Room","Library","Lounge","Hall","Study"]]
+];
+const CARDS=CATS.flatMap(c=>c[1]);
+const CAT=CATS.flatMap((c,i)=>c[1].map(()=>i));
+const IDS=[0,1,2].map(k=>CARDS.map((_,c)=>c).filter(c=>CAT[c]===k));
+const ROOM0=12; /* card index of the first room */
+
+const TUNE={edge:.08,fear:.5,gamma:.8,cont:.6,any:.1};
+/* ---------- small helpers ---------- */
+function seeded(a=12345){return()=>{a=(a+0x6D2B79F5)|0;let t=Math.imul(a^a>>>15,1|a);t^=t+Math.imul(t^t>>>7,61|t);return((t^t>>>14)>>>0)/4294967296}}
+const entropy=a=>{let t=0,h=0;for(const x of a)t+=x;if(!t)return 0;for(const x of a)if(x>0){const p=x/t;h-=p*Math.log2(p)}return h};
+const single=v=>v&&!(v&(v-1));
+const isGuess=t=>!t.k; /* log entries: guess (no k), "pass", "move" or "acc" (a wrong accusation) */
+
+/* ---------- what is known ----------
+   Holders: 0..n-1 players, n = envelope, n+1 = face up.
+   can[card] is a bitmask of holders that could still have it. */
+function makeModel(g,read=true){
+  const n=g.players.length,E=n,T=n+1;
+  const can=CARDS.map(()=>(1<<(n+1))-1), clauses=[];
+  const tilt=CARDS.map(()=>Array(n+1).fill(1));
+  CARDS.forEach((_,c)=>{
+    if(g.table.includes(c)) can[c]=1<<T;
+    else if(g.mine.includes(c)) can[c]=1<<g.me;
+    else can[c]&=~(1<<g.me);
+  });
+  g.log.forEach((t,i)=>{
+    if(t.k==="acc"){clauses.push({cards:t.cards,not:E});return}
+    if(!isGuess(t)) return;
+    const end=t.shower<0?t.asker:t.shower;
+    for(let p=(t.asker+1)%n;p!==end;p=(p+1)%n) for(const c of t.cards) can[c]&=~(1<<p);
+    if(t.shower>=0){
+      if(t.seen>=0) can[t.seen]&=1<<t.shower;
+      else clauses.push({p:t.shower,cards:t.cards});
+    }
+    if(read&&t.asker!==g.me){
+      /* Optional: at a table that doesn't bluff, people mostly ask about cards they don't hold. */
+      if(g.straight) for(const c of t.cards) tilt[c][t.asker]=Math.max(.3,tilt[c][t.asker]*(CAT[c]===2?.85:.65));
+      /* Nobody could answer and they didn't accuse: they very likely hold one of the three. */
+      if(t.shower<0&&i<g.log.length-1) clauses.push({p:t.asker,cards:t.cards,soft:.08});
+    }
+  });
+  return {n,E,can,clauses,tilt,sizes:g.players.map(p=>p.size)};
+}
+
+/* Apply forced moves until nothing changes. False = contradiction. */
+function propagate(m,can){
+  let changed=true;
+  const set=(c,v)=>{if(can[c]!==v){can[c]=v;changed=true}};
+  while(changed){
+    changed=false;
+    for(const v of can) if(!v) return false;
+    for(let h=0;h<m.n;h++){
+      const bit=1<<h; let sure=0,maybe=0;
+      for(const v of can){if(v===bit)sure++;if(v&bit)maybe++}
+      const size=m.sizes[h];
+      if(sure>size||maybe<size) return false;
+      if(maybe>sure){
+        if(sure===size){for(let c=0;c<21;c++)if(can[c]!==bit&&can[c]&bit)set(c,can[c]&~bit)}
+        else if(maybe===size){for(let c=0;c<21;c++)if(can[c]&bit)set(c,bit)}
+      }
+    }
+    const eb=1<<m.E;
+    for(let k=0;k<3;k++){
+      let sure=-1,ns=0,last=-1,nm=0;
+      for(const c of IDS[k]){if(can[c]===eb){sure=c;ns++}if(can[c]&eb){last=c;nm++}}
+      if(ns>1||!nm) return false;
+      if(ns===1&&nm>1){for(const c of IDS[k])if(c!==sure&&can[c]&eb)set(c,can[c]&~eb)}
+      else if(nm===1) set(last,eb);
+    }
+    for(const q of m.clauses){
+      if(q.soft) continue;
+      if(q.not!==undefined){
+        const b=1<<q.not, open=q.cards.filter(c=>can[c]!==b);
+        if(!open.length) return false;
+        if(open.length===1&&can[open[0]]&b) set(open[0],can[open[0]]&~b);
+      }else{
+        const b=1<<q.p, o=q.cards.filter(c=>can[c]&b);
+        if(!o.length) return false;
+        if(o.length===1) set(o[0],b);
+      }
+    }
+  }
+  return true;
+}
+
+/* ---------- exact odds ----------
+   Walks the undecided cards one at a time and counts every legal deal by merging
+   positions that have the same future. No sampling, so no wobble late in the game. */
+function countDeals(m){
+  const can=m.can.slice();
+  if(!propagate(m,can)) return null;
+  const n=m.n,E=m.E,left0=m.sizes.slice(); let cat0=0,base=1;
+  const free=[];
+  can.forEach((v,c)=>{
+    if(single(v)){const h=31-Math.clz32(v);if(h<n)left0[h]--;else if(h===E)cat0|=1<<CAT[c];if(h<=E)base*=1}
+    else free.push(c);
+  });
+  /* keep only clauses that are still undecided */
+  const cl=[];
+  for(const q of m.clauses){
+    const hit=q.not!==undefined?v=>!(v&(1<<q.not)):v=>v===1<<q.p;
+    if(q.cards.some(c=>hit(can[c]))) continue;
+    const bit=1<<(q.not!==undefined?q.not:q.p);
+    const cards=q.cards.filter(c=>!single(can[c])&&(q.not!==undefined||can[c]&bit));
+    if(!cards.length){if(!q.soft)return null;continue}
+    cl.push({cards,not:q.not,p:q.p,soft:q.soft||0});
+  }
+  /* order cards so few clauses are open at once */
+  const order=[],rest=new Set(free),open=new Set();
+  while(rest.size){
+    let best=-1,bs=1e9;
+    for(const c of rest){
+      let s=0;
+      for(const q of cl) if(q.cards.includes(c)){const rem=q.cards.filter(x=>rest.has(x)).length;s+=open.has(q)?-(rem===1?3:1):(rem===1?0:2)}
+      s=s*10+CAT[c]*3+can[c].toString(2).replace(/0/g,"").length;
+      if(s<bs){bs=s;best=c}
+    }
+    rest.delete(best);order.push(best);
+    for(const q of cl) if(q.cards.includes(best)) open.add(q);
+  }
+  const pos={};order.forEach((c,i)=>pos[c]=i);
+  /* give each clause a bit while it is open, reusing bits afterwards */
+  const inUse=[];
+  for(const q of cl){const a=q.cards.map(c=>pos[c]);q.a=Math.min(...a);q.z=Math.max(...a)}
+  cl.sort((x,y)=>x.a-y.a);
+  for(const q of cl){let s=0;while(inUse[s]!==undefined&&inUse[s]>=q.a)s++;inUse[s]=q.z;q.bit=2**s}
+  if(inUse.length>30) return null;
+  const mul=[];let r=8;for(let h=0;h<n;h++){mul[h]=r;r*=left0[h]+1}
+  const HC=r;
+  let start=cat0;for(let h=0;h<n;h++)start+=left0[h]*mul[h];
+  const layers=[{keys:[start],f:[1]}],edges=[];
+  for(let i=0;i<order.length;i++){
+    const c=order[i],L=layers[i],map=new Map(),keys=[],ed={a:[],b:[],h:[],w:[]};
+    const qs=cl.filter(q=>q.cards.includes(c));
+    const hs=[];for(let h=0;h<=E;h++)if(can[c]&(1<<h))hs.push(h);
+    for(let s=0;s<L.keys.length;s++){
+      const key=L.keys[s],mask=Math.floor(key/HC),hc=key%HC;
+      for(const h of hs){
+        let nh=hc,w=m.tilt[c][h];
+        if(h===E){if(hc&(1<<CAT[c]))continue;nh+=1<<CAT[c]}
+        else{if(Math.floor(hc/mul[h])%(left0[h]+1)===0)continue;nh-=mul[h]}
+        let mk=mask,dead=false;
+        for(const q of qs){
+          if(q.not!==undefined?h!==q.not:h===q.p) mk|=q.bit;
+          if(i===q.z){if(!(mk&q.bit)){if(q.soft)w*=q.soft;else{dead=true;break}}mk&=~q.bit}
+        }
+        if(dead)continue;
+        const nk=mk*HC+nh;let j=map.get(nk);
+        if(j===undefined){j=keys.length;map.set(nk,j);keys.push(nk)}
+        ed.a.push(s);ed.b.push(j);ed.h.push(h);ed.w.push(w);
+      }
+    }
+    if(!keys.length) return null;
+    layers.push({keys});edges.push(ed);
+  }
+  /* work backwards: how many weighted ways each position can finish */
+  const N=order.length;let beta=layers[N].keys.map(k=>k===7?1:0);
+  const betas=[];betas[N]=beta;
+  for(let i=N-1;i>=0;i--){
+    const b=new Float64Array(layers[i].keys.length),ed=edges[i],nx=betas[i+1];
+    for(let e=0;e<ed.a.length;e++) b[ed.a[e]]+=ed.w[e]*nx[ed.b[e]];
+    betas[i]=b;
+  }
+  const Z=betas[0][0]; if(!(Z>0)) return null;
+  const grid=CARDS.map(()=>Array(n+2).fill(0));
+  can.forEach((v,c)=>{if(single(v))grid[c][31-Math.clz32(v)]=1});
+  let f=new Float64Array([1]);
+  for(let i=0;i<N;i++){
+    const ed=edges[i],g2=new Float64Array(layers[i+1].keys.length),nx=betas[i+1],c=order[i];
+    for(let e=0;e<ed.a.length;e++){const x=f[ed.a[e]]*ed.w[e];g2[ed.b[e]]+=x;grid[c][ed.h[e]]+=x*nx[ed.b[e]]/Z}
+    f=g2;
+  }
+  const out=can.slice();
+  for(const c of order){let v=0;for(let h=0;h<=E;h++)if(grid[c][h]>1e-15)v|=1<<h;out[c]=v}
+  let states=0;for(const l of layers)states+=l.keys.length;
+  /* true random deals, for questions the table alone can't answer */
+  function sample(count,rand=seeded()){
+    const heads=edges.map((ed,i)=>{const h=new Int32Array(layers[i].keys.length+1);for(const a of ed.a)h[a+1]++;for(let k=1;k<h.length;k++)h[k]+=h[k-1];return h});
+    const fixed=new Uint8Array(21);can.forEach((v,c)=>{if(single(v))fixed[c]=31-Math.clz32(v)});
+    const deals=[];
+    for(let s=0;s<count;s++){
+      const d=fixed.slice();let at=0;
+      for(let i=0;i<N;i++){
+        const ed=edges[i],nx=betas[i+1];let x=rand()*betas[i][at],e=heads[i][at];const z=heads[i][at+1]-1;let pick=-1;
+        for(;e<=z;e++){const w=ed.w[e]*nx[ed.b[e]];if(w>0){pick=e;x-=w;if(x<0)break}}
+        d[order[i]]=ed.h[pick];at=ed.b[pick];
+      }
+      deals.push(d);
+    }
+    return deals;
+  }
+  return {can:out,grid,Z,states,sample};
+}
+
+/* ---------- everything the page needs from one position ---------- */
+function analyse(g,samples=4000,read=true){
+  const m=makeModel(g,read),r=countDeals(m);
+  if(!r) return null;
+  const deals=r.sample(samples),n=m.n;
+  const tally=new Map();
+  for(const d of deals){let k=0;for(let t=0;t<3;t++)for(const c of IDS[t])if(d[c]===n)k=k*21+c;tally.set(k,(tally.get(k)||0)+1)}
+  const poss=[0,1,2].map(k=>IDS[k].filter(c=>r.can[c]&(1<<n)).sort((a,b)=>r.grid[b][n]-r.grid[a][n]));
+  const top=[...tally].sort((a,b)=>b[1]-a[1]).slice(0,5).map(([k,v])=>({cards:[Math.floor(k/441),Math.floor(k/21)%21,k%21],p:v/deals.length}));
+  const theories=poss.reduce((a,p)=>a*p.length,1), solved=theories===1;
+  if(solved) top[0].p=1; else if(top[0].p>.995) top[0].p=.995;
+  return {m,can:r.can,grid:r.grid,deals,poss,top,theories,solved,states:r.states};
+}
+
+/* ---------- guesses ---------- */
+/* Score every guess by how much the answer should narrow the envelope. rooms = card indexes to consider. */
+function rankGuesses(g,A,rooms){
+  const n=g.players.length,E=n,deals=A.deals,N=deals.length;
+  const envs=new Uint8Array(N*3),trip=new Int32Array(N),tid=new Map();
+  for(let i=0;i<N;i++){let k=0;for(let t=0;t<3;t++){const c=IDS[t].find(c=>deals[i][c]===E);envs[i*3+t]=c-IDS[t][0];k=k*21+c}
+    if(!tid.has(k))tid.set(k,tid.size);trip[i]=tid.get(k)}
+  const K=tid.size,joint=K<=60;
+  const before=[0,1,2].map(k=>{const a=Array(9).fill(0);for(let i=0;i<N;i++)a[envs[i*3+k]]++;return entropy(a)});
+  const tc=new Float64Array(K);for(const t of trip)tc[t]++;
+  const unknown=before[0]+before[1]+before[2],Hj=entropy(tc);
+  const list=[],keys=1+3*(n-1);
+  for(const s of IDS[0])for(const w of IDS[1])for(const rm of rooms){
+    const cards=[s,w,rm],seen=new Float64Array(keys);
+    const J=[0,1,2].map(()=>new Float64Array(keys*9)),T=joint?new Float64Array(keys*K):null;
+    let noise=0;
+    for(let i=0;i<N;i++){
+      const d=deals[i];let key=0,cnt=0,step=1,wsum=0;const a=[0,0,0];
+      for(;step<n;step++){
+        const p=(g.me+step)%n;
+        for(let k=0;k<3;k++)if(d[cards[k]]===p){a[k]=single(A.can[cards[k]])?3:1;wsum+=a[k];cnt++}
+        if(cnt)break;
+      }
+      if(!cnt){a[0]=1;wsum=1}
+      for(let k=0;k<3;k++)if(a[k]){
+        const x=a[k]/wsum;key=cnt?1+(step-1)*3+k:0;seen[key]+=x;
+        for(let t=0;t<3;t++)J[t][key*9+envs[i*3+t]]+=x;
+        if(T)T[key*K+trip[i]]+=x;
+        if(x<1)noise-=x*Math.log2(x);
+      }
+    }
+    const hOut=entropy(seen);let gain=0;
+    for(let k=0;k<3;k++)gain+=before[k]+hOut-entropy(J[k]);
+    let after=0; /* chance of naming the right theory once the answer is in */
+    if(T){const gj=Hj+hOut-entropy(T);gain=gj;
+      for(let o=0;o<keys;o++){let mx=0;for(let t=0;t<K;t++)if(T[o*K+t]>mx)mx=T[o*K+t];after+=mx/N}}
+    gain=Math.max(0,gain);
+    const base=joint?Hj:unknown;
+    list.push({cards,gain,share:base?Math.min(1,gain/base):0,none:seen[0]/N,after,score:gain+TUNE.any*(hOut-noise/N)});
+  }
+  return list.sort((a,b)=>b.score-a.score);
+}
+
+/* ---------- the house ----------
+   Hallway squares of the classic layout, used only to count steps. '#' = hallway, digits = doorways:
+   each doorway is the hallway square just outside a room. */
+const HALL=(()=>{
+  const R=25,C=24,grid=Array.from({length:R},()=>Array(C).fill(true));
+  const block=(r1,r2,c1,c2)=>{for(let r=r1;r<=r2;r++)for(let c=c1;c<=c2;c++)grid[r][c]=false};
+  block(0,3,0,6);block(0,6,9,14);block(0,5,17,23);block(6,10,0,5);block(7,9,6,6);block(12,16,0,5);
+  block(19,24,0,4);block(20,24,5,5);block(17,22,8,15);block(23,24,10,13);block(18,24,18,23);
+  block(9,14,16,23);block(15,15,19,23);block(8,14,9,13);
+  block(0,0,7,8);block(0,0,15,15);block(4,4,0,0);block(6,6,0,0);block(6,6,23,23);block(8,8,23,23);block(11,11,0,0);
+  block(16,16,23,23);block(17,17,0,0);block(24,24,6,8);block(24,24,15,17);block(23,23,6,6);block(23,23,17,17);
+  const id=(r,c)=>r*C+c;
+  const doors={[ROOM0+8]:[id(4,6)],[ROOM0+7]:[id(4,8),id(7,11),id(7,12)],[ROOM0+6]:[id(6,17)],[ROOM0+5]:[id(8,7),id(11,3)],
+    [ROOM0+4]:[id(11,1),id(15,6)],[ROOM0+2]:[id(19,5)],[ROOM0+1]:[id(19,7),id(16,9),id(16,14),id(19,16)],[ROOM0]:[id(17,19)],
+    [ROOM0+3]:[id(8,17),id(12,15)]};
+  const starts=[id(0,16),id(7,23),id(24,14),id(24,9),id(18,0),id(5,0)]; /* same order as the suspects */
+  for(const s of starts)grid[Math.floor(s/C)][s%C]=true;
+  const nb=s=>{const r=Math.floor(s/C),c=s%C;return[[r-1,c],[r+1,c],[r,c-1],[r,c+1]].filter(([a,b])=>a>=0&&b>=0&&a<R&&b<C&&grid[a][b]).map(([a,b])=>id(a,b))};
+  return {doors,starts,nb,grid};
+})();
+const PASSAGE={[ROOM0+8]:ROOM0,[ROOM0]:ROOM0+8,[ROOM0+6]:ROOM0+2,[ROOM0+2]:ROOM0+6};
+/* pos: {room} or {sq}. Steps from there to every hallway square, with the way back. */
+const walkCache={};
+function walk(pos){
+  const key=pos.room!==undefined?"r"+pos.room:"s"+pos.sq;
+  if(walkCache[key])return walkCache[key];
+  const dist=new Map(),from=new Map();let q=[];
+  if(pos.room!==undefined)for(const d of HALL.doors[pos.room]){dist.set(d,1);q.push(d)}else{dist.set(pos.sq,0);q.push(pos.sq)}
+  while(q.length){const nx=[];for(const s of q)for(const t of HALL.nb(s))if(!dist.has(t)){dist.set(t,dist.get(s)+1);from.set(t,s);nx.push(t)}q=nx}
+  const steps={},door={};
+  for(const r of IDS[2]){if(r===pos.room)continue;let b=1e9;for(const d of HALL.doors[r])if(dist.has(d)&&dist.get(d)+1<b){b=dist.get(d)+1;door[r]=d}steps[r]=b}
+  return walkCache[key]={dist,from,steps,door};
+}
+/* The square you end on after walking `roll` steps toward a room. */
+function squareToward(pos,room,roll){
+  const w=walk(pos);let s=w.door[room];
+  while(w.dist.get(s)>roll&&w.from.has(s))s=w.from.get(s);
+  return s;
+}
+function rollOdds(dice){const o={};if(dice===1)for(let i=1;i<=6;i++)o[i]=1/6;else for(let a=1;a<=6;a++)for(let b=1;b<=6;b++)o[a+b]=(o[a+b]||0)+1/36;return o}
+const reachChance=(steps,dice)=>Object.entries(rollOdds(dice)).reduce((a,[r,p])=>a+(+r>=steps?p:0),0);
+
+const arrive={};
+function arrival(d,dice){ /* discounted value of getting there, counting this turn as full price */
+  if(d<=0)return 1;const k=dice+"_"+d;if(arrive[k]!==undefined)return arrive[k];
+  let v=0;for(const [r,p] of Object.entries(rollOdds(dice)))v+=p*(+r>=d?1:TUNE.gamma*arrival(d-r,dice));
+  return arrive[k]=v;
+}
+
+/* Where to go. best = {room: best guess there}. roll undefined = haven't rolled yet. */
+function planMove(pos,pulled,best,dice,roll){
+  const g=r=>best[r].score;
+  const cont=r=>{let v=0;for(const q of IDS[2])if(q!==r){const a=PASSAGE[r]===q?1:arrival(walk({room:r}).steps[q],dice);v=Math.max(v,a*g(q))}return TUNE.gamma*TUNE.cont*v};
+  const worth={};for(const r of IDS[2])worth[r]=g(r)+cont(r);
+  const steps=walk(pos).steps,here=pos.room;
+  const after=ro=>{ /* best thing to do with a roll */
+    const o=IDS[2].filter(r=>r!==here).map(r=>steps[r]<=ro?{room:r,reach:true,v:worth[r]}:{room:r,reach:false,left:steps[r]-ro,v:TUNE.gamma*arrival(steps[r]-ro,dice)*worth[r]});
+    return o.sort((a,b)=>b.v-a.v);
+  };
+  const rooms=IDS[2].map(r=>({room:r,steps:r===here?0:steps[r],chance:r===here?(pulled?1:0):PASSAGE[here]===r?1:reachChance(steps[r],dice),passage:PASSAGE[here]===r,worth:worth[r]}));
+  if(roll!==undefined)return {rooms,options:after(roll)};
+  const opts=[];
+  let rv=0;const aim=IDS[2].filter(r=>r!==here).sort((a,b)=>arrival(steps[b],dice)*worth[b]-arrival(steps[a],dice)*worth[a])[0];
+  for(const [ro,p] of Object.entries(rollOdds(dice))){const o=after(+ro)[0];rv+=p*o.v}
+  opts.push({how:"roll",room:aim,v:rv});
+  if(here!==undefined&&PASSAGE[here])opts.push({how:"passage",room:PASSAGE[here],v:worth[PASSAGE[here]]});
+  if(here!==undefined&&pulled)opts.push({how:"stay",room:here,v:worth[here]});
+  return {rooms,options:opts.sort((a,b)=>b.v-a.v)};
+}
+
+/* ---------- rivals ---------- */
+/* What player q could work out in one possible deal: own hand, who passed, cards they were shown. */
+function viewOf(g,q,d,rand,upto=g.log.length){
+  const n=g.players.length;
+  const log=g.log.slice(0,upto).map(t=>{
+    if(!isGuess(t))return t;
+    let seen=-1;
+    if(t.shower>=0&&(t.asker===q||t.shower===q)){
+      if(t.seen>=0)seen=t.seen;
+      else{const m=t.cards.filter(c=>d[c]===t.shower);seen=m[rand()*m.length|0]}
+    }
+    return {asker:t.asker,cards:t.cards,shower:t.shower,seen};
+  });
+  const mine=[];for(let c=0;c<21;c++)if(d[c]===q)mine.push(c);
+  const m=makeModel({players:g.players,me:q,mine,table:g.table,log},false),can=m.can;
+  return propagate(m,can)?can:null;
+}
+const envCount=(can,n,k)=>{let t=0;for(const c of IDS[k])if(can[c]&(1<<n))t++;return t};
+const outPlayers=g=>new Set(g.log.filter(t=>t.k==="acc").map(t=>t.asker));
+
+function rivals(g,A,count=160){
+  const n=g.players.length,out=outPlayers(g),stepBy=Math.max(1,Math.floor(A.deals.length/count));
+  const use=A.deals.filter((_,i)=>i%stepBy===0),careful=g.rivals==="casual"?.4:1;
+  return g.players.map((p,q)=>{
+    if(q===g.me)return null;
+    if(out.has(q))return {q,out:true,solved:0,theories:0,next:0};
+    let last=-1;g.log.forEach((t,i)=>{if(t.asker===q)last=i});
+    const rand=seeded(q+7);let W=0,sol=0,th=0,nx=0;
+    for(const d of use){
+      const can=viewOf(g,q,d,rand);if(!can)continue;
+      const t=envCount(can,n,0)*envCount(can,n,1)*envCount(can,n,2);
+      let w=1;
+      if(t===1&&last>=0){const old=viewOf(g,q,d,rand,last+1);if(old&&envCount(old,n,0)*envCount(old,n,1)*envCount(old,n,2)===1)w=.2} /* they'd have accused already */
+      W+=w;th+=w*t;if(t===1)sol+=w;
+      nx+=w*(t===1?1:t===2?.35:t===3?.2:t<=6?.08:0);
+    }
+    return {q,solved:W?sol/W*careful:0,theories:W?th/W:0,next:W?nx/W*careful:0};
+  }).filter(Boolean);
+}
+
+/* Accuse now, or take another turn? Compares your odds today with your odds next turn,
+   allowing for a rival winning first. */
+function verdict(A,R,bestAfter,reach=.75){
+  const p=A.top[0].p,cards=A.top[0].cards,danger=1-R.reduce((a,x)=>a*(1-x.next*TUNE.fear),1);
+  if(A.solved)return {go:true,sure:true,p:1,danger,wait:1,cards};
+  const q=Math.max(p,p+(Math.max(bestAfter||0,p+(1-p)*.12)-p)*reach);
+  let wait=0,miss=1-p,k=(1-q)/(1-p||1);
+  for(let t=1;t<=5;t++){miss*=k;const s=Math.pow(1-danger,t)*Math.pow(.97,t)*(1-miss);if(s>wait)wait=s}
+  return {go:p>wait+TUNE.edge,sure:false,p,danger,wait,cards};
+}
+
+/* Which matching card to show this asker. Safest first. */
+function showAdvice(g,asker,cards,A){
+  const n=g.players.length,rand=seeded(),stepBy=Math.max(1,Math.floor(A.deals.length/200)),use=A.deals.filter((_,i)=>i%stepBy===0);
+  const have=cards.filter(c=>g.mine.includes(c));
+  if(!have.length)return [];
+  const known=have.map(()=>0),left=have.map(()=>0);let total=0;
+  const base=have.length>1?use:[];
+  for(const d of base){
+    const can=viewOf(g,asker,d,rand);if(!can)continue;total++;
+    have.forEach((c,i)=>{
+      if(can[c]===1<<g.me)known[i]++;
+      /* what would they be left with if I show this one? */
+      const v=viewOf({...g,log:[...g.log,{asker,cards,shower:g.me,seen:c}]},asker,d,rand);
+      if(v)left[i]+=Math.log2(envCount(v,n,0)*envCount(v,n,1)*envCount(v,n,2));
+    });
+  }
+  return have.map((c,i)=>{
+    const shown=g.log.filter(t=>isGuess(t)&&t.shower===g.me&&t.seen===c);
+    const before=shown.some(t=>t.asker===asker),others=new Set(shown.map(t=>t.asker)).size;
+    return {card:c,before,knows:before?1:total?known[i]/total:0,left:total?left[i]/total:0,others};
+  }).sort((a,b)=>(b.before-a.before)||(Math.round(b.left*8)-Math.round(a.left*8))||(b.knows-a.knows)||(b.others-a.others))
+  .map((x,i,all)=>{
+    const o=all[1];
+    x.why=have.length===1?"It's your only match, so you have to show it.":x.before?"They've already seen it from you, so they learn nothing new.":x.knows>.95?"They can already work out that you have it."
+      :o&&Math.round(x.left*8)>Math.round(o.left*8)?"It leaves them with the most theories still open."
+      :x.others>(o?o.others:0)?"Someone else has already seen it, so you give away less overall."
+      :"Your matches are about equally safe, so either works.";
+    return x;
+  });
+}
+
+/* If the log contradicts itself, find single turns that would fix it when removed. */
+function suspectTurns(g){return g.log.map((_,i)=>i).filter(i=>countDeals(makeModel({...g,log:g.log.filter((_,j)=>j!==i)},false)))}
+
+/* ---------- page ---------- */
+const $=id=>document.getElementById(id),KEY="clueSolverHelper";
+const fresh=()=>({started:false,players:[{name:"Me",size:6},{name:"Player 2",size:6},{name:"Player 3",size:6}],me:0,mine:[],table:[],log:[],first:0,pawn:null,dice:2,board:"classic",rivals:"careful",straight:false,fix:[]});
+let G=fresh();
+try{G={...fresh(),...(JSON.parse(localStorage.getItem(KEY))||{})}}catch(e){}
+let U={tab:"play"},A=null,C=null; /* U = what's on screen, A = odds, C = coach's answers */
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(G))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const nm=i=>i===G.me?"You":esc(G.players[i].name);
+const NAMES=["Suspect","Weapon","Room"];
+const pct=p=>p<=0?"0%":p<.01?"<1%":p>=1?"100%":p>.99?">99%":Math.round(p*100)+"%";
+const btn=(act,v,label,o={})=>`<button data-act="${act}" data-v="${v}"${o.on!==undefined?` aria-pressed="${!!o.on}"`:""}${o.cls?` class="${o.cls}"`:""}${o.aria?` aria-label="${o.aria}"`:""}${o.off?" disabled":""}>${label}</button>`;
+const the=c=>CAT[c]===0?CARDS[c]:"the "+CARDS[c];
+const plural=(n,w)=>n+" "+w+(n===1?"":"s");
+const speech=c=>`${CARDS[c[0]]}, with the ${CARDS[c[1]]}, in the ${CARDS[c[2]]}`;
+
+/* ---------- where things stand ---------- */
+function turnNow(){
+  const n=G.players.length,out=outPlayers(G);
+  if(U.turn!==undefined)return U.turn;
+  let t=G.log.length?(G.log[G.log.length-1].asker+1)%n:G.first%n;
+  for(let i=0;i<n&&out.has(t);i++)t=(t+1)%n;
+  return t;
+}
+/* Replays the log to find your pawn, including being pulled into a room by someone's guess. */
+function whereAmI(){
+  let pos=G.pawn!==null?{sq:HALL.starts[G.pawn]}:null,pulled=false;
+  const fix=i=>{for(const f of G.fix)if(f.at===i){pos=f.pos;pulled=false}};
+  G.log.forEach((t,i)=>{
+    fix(i);
+    if(t.asker===G.me){
+      if(isGuess(t))pos={room:t.cards[2]};else if(t.k==="move")pos=t.pos;
+      if(t.k!=="acc")pulled=false;
+    }else if(isGuess(t)&&G.pawn!==null&&t.cards[0]===G.pawn&&!(pos&&pos.room===t.cards[2])){pos={room:t.cards[2]};pulled=true}
+  });
+  fix(G.log.length);
+  return {pos,pulled};
+}
+function describe(pos){
+  if(!pos)return "Position not set";
+  if(pos.room!==undefined)return "You're in the "+CARDS[pos.room];
+  const s=walk(pos).steps,r=IDS[2].slice().sort((a,b)=>s[a]-s[b])[0];
+  return `You're in the hallway, ${plural(s[r],"step")} from the ${CARDS[r]}`;
+}
+const owner=c=>{const v=A.can[c];if(!single(v))return -1;return 31-Math.clz32(v)};
+function roomNote(c){
+  const o=owner(c),n=G.players.length;
+  if(o===n)return "In the envelope";if(o===G.me)return "Your card";if(o===n+1)return "Face up";
+  if(o>=0)return esc(G.players[o].name)+" has it";
+  return A.can[c]&(1<<n)?pct(A.grid[c][n])+" likely":"Ruled out";
+}
+
+let job=0;
+function think(){
+  const id=++job;C=null;A=analyse(G,2000);
+  if(!A)return false;
+  setTimeout(()=>{
+    if(id!==job)return;
+    const list=rankGuesses(G,A,IDS[2]),best={},byRoom={};
+    for(const x of list){const r=x.cards[2];(byRoom[r]=byRoom[r]||[]).push(x);if(!best[r])best[r]=x}
+    const R=rivals(G,A);
+    C={list,best,byRoom,R,V:verdict(A,R,list[0].after)};
+    if(G.started)draw();
+  },30);
+  return true;
+}
+
+/* ---------- play ---------- */
+function caseStrip(){
+  const slots=A.poss.map((p,k)=>{
+    const n=G.players.length,top=A.grid[p[0]][n],tie=p.filter(c=>Math.abs(A.grid[c][n]-top)<.012).length;
+    return `<div class="slot"><small>${NAMES[k]}</small><b>${p.length>1&&tie>1?tie+" tied":CARDS[p[0]]}</b><span>${p.length===1?"Certain":pct(top)}</span></div>`;
+  }).join("");
+  let v="Working out the odds…";
+  if(C){const x=C.V;v=A.solved?"Solved. Accuse on your next turn."
+    :x.go?`Best theory is ${pct(x.p)} likely, and waiting looks riskier than accusing.`
+    :`Don't accuse yet. Your best full theory is ${pct(x.p)} likely, with ${A.theories} still possible.`}
+  return `<section class="case" aria-label="The case so far"><div class="slots">${slots}</div><p class="verdict">${v}</p></section>`;
+}
+function accuseCard(){
+  if(!C||!C.V.go||outPlayers(G).has(G.me))return "";
+  const last=G.log[G.log.length-1],mine=turnNow()===G.me||(last&&last.asker===G.me&&U.turn===undefined);
+  if(!mine)return "";
+  const x=C.V;
+  return `<section class="accuse"><p>${x.sure?"You've got it. Accuse now, before you end your turn:":"Time to gamble. Accuse before you end your turn:"}</p><p class="say">${speech(x.cards)}</p>
+  <p class="sm">${x.sure?"Every other possibility has been ruled out.":`This is right about ${pct(x.p)} of the time. There's roughly a ${pct(x.danger)} chance a rival wins before you play again, so waiting works out worse. If you're wrong, you're out.`}</p>
+  <div class="pair">${btn("won","","I was right",{cls:"go"})}${btn("lost","","I was wrong")}</div></section>`;
+}
+function news(){
+  if(!U.news||!U.news.length)return "";
+  return `<section class="news" role="status"><b>What that told you</b><ul>${U.news.map(x=>`<li>${x}</li>`).join("")}</ul></section>`;
+}
+function house(o){
+  /* o: {pos,pulled,plan,best,act,reach} */
+  const place={[ROOM0+8]:"1/1/4/2",[ROOM0+5]:"4/1/7/2",[ROOM0+4]:"7/1/10/2",[ROOM0+2]:"10/1/13/2",[ROOM0+7]:"1/2/4/3",[ROOM0+1]:"10/2/13/3",[ROOM0+6]:"1/3/5/4",[ROOM0+3]:"5/3/9/4",[ROOM0]:"9/3/13/4"};
+  const order=[8,7,6,5,3,4,2,1,0].map(x=>x+ROOM0);
+  const val=r=>C?C.best[r].score:0,max=Math.max(...order.map(val),.0001);
+  return `<div class="house">${order.map(r=>{
+    const here=o.pos&&o.pos.room===r,info=o.plan&&o.plan.rooms.find(x=>x.room===r);let sub="",far=false;
+    if(o.reach){sub=o.reach.has(r)?"In reach":"Tap if in reach";far=!o.reach.has(r)}
+    else if(info){
+      if(here)sub=o.pulled?"You can guess here":"Leave to guess again";
+      else if(info.passage&&U.roll===undefined)sub="Secret passage";
+      else if(U.roll!==undefined){const d=info.steps-U.roll;far=d>0;sub=d>0?plural(d,"step")+" short":"In reach"}
+      else sub=pct(info.chance)+" to reach";
+      if(here&&!o.pulled)far=true;
+    }
+    return `<button class="room${o.best===r?" best":""}${far?" far":""}" style="grid-area:${place[r]}" data-act="${o.act}" data-v="${r}">${here?'<span class="pin">You</span>':""}<b>${CARDS[r]}</b><small>${roomNote(r)}</small>${sub?`<small>${sub}</small>`:""}<i style="width:${Math.max(0,val(r)/max*100)}%"></i></button>`;
+  }).join("")}<div class="stairs" style="grid-area:4/2/10/3">${U.roll!==undefined&&!o.reach?`<span>You rolled</span><span class="big">${U.roll}</span>`:""}<span>${o.reach?"Tap every room you can get to this turn":describe(o.pos)}</span></div></div>
+  <p class="key">Longer green bars mean a guess there should teach you more.</p>`;
+}
+function whyRoom(r){
+  const o=owner(r),n=G.players.length,g=C.best[r];
+  const a=o===G.me?`You hold the ${CARDS[r]}, so any card you're shown has to be about the suspect or weapon.`
+    :o===n?`The ${CARDS[r]} is in the envelope, so any card you're shown is about the suspect or weapon.`
+    :o>=0?`You know where the ${CARDS[r]} is, but the guess is still worth making.`
+    :`The ${CARDS[r]} is still a live option at ${pct(A.grid[r][n])}.`;
+  return a+` A guess there should settle about ${pct(g.share)} of what's left.`;
+}
+function moveStep(){
+  const {pos,pulled}=whereAmI();
+  if(!C)return `<section class="panel"><p class="say">Thinking…</p></section>`;
+  if(G.board==="other"){
+    const reach=U.reach||new Set(),rank=[...reach].sort((a,b)=>C.best[b].score-C.best[a].score),aim=IDS[2].slice().sort((a,b)=>C.best[b].score-C.best[a].score)[0],r=rank.length?rank[0]:aim;
+    return `<section class="panel"><p class="say">${rank.length?`Go to the ${CARDS[r]}`:`Aim for the ${CARDS[r]}`}</p><p class="why">${whyRoom(r)}</p>
+    ${rank.length?rank.slice(0,3).map((x,i)=>btn("at",x,`I'm in the ${CARDS[x]}`,{cls:i?"alt":"go"})).join(""):""}
+    <div class="foot">${btn("nomove","","Couldn't reach a room",{cls:"link"})}</div></section>
+    <section class="panel">${house({pos:null,best:r,act:"reach",reach})}</section>`;
+  }
+  if(!pos||U.fixing)return fixStep();
+  const plan=planMove(pos,pulled,C.best,G.dice,U.roll),o=plan.options[0],R=CARDS[o.room];
+  let say,why=whyRoom(o.room),go="";
+  if(U.roll!==undefined){
+    if(o.reach){say=`Go to the ${R}`;go=btn("at",o.room,`I'm in the ${R}`,{cls:"go"})}
+    else{say=`Walk ${U.roll} toward the ${R}`;why=`You'll end ${plural(o.left,"step")} short, ready to get in next turn. `+why;go=btn("walked",o.room,"Done, end my turn",{cls:"go"})}
+    const near=plan.options.filter(x=>x.reach&&x.room!==o.room).slice(0,2);
+    go+=near.map(x=>btn("at",x.room,`${o.reach?"Or go":"Or guess now: go"} to the ${CARDS[x.room]}`,{cls:"alt"})).join("");
+  }else if(o.how==="roll"){say=`Roll, aiming for the ${R}`;const i=plan.rooms.find(x=>x.room===o.room);why=`It's ${plural(i.steps,"step")} away. `+why}
+  else if(o.how==="passage"){say=`Take the secret passage to the ${R}`;why="No roll needed, so you're sure to get a guess. "+why;go=btn("at",o.room,`I'm in the ${R}`,{cls:"go"})}
+  else{say=`Stay in the ${R} and guess`;why="You were pulled in here, so you can guess without rolling. "+why;go=btn("at",o.room,"Stay and guess",{cls:"go"})}
+  const nums=G.dice===1?[1,2,3,4,5,6]:[2,3,4,5,6,7,8,9,10,11,12];
+  return `<section class="panel"><p class="say">${say}</p><p class="why">${why}</p>${go}
+  <h3>${U.roll!==undefined?"Your roll":go?"Or roll instead":"What did you roll?"}</h3><div class="pad">${nums.map(x=>btn("roll",x,x,{on:U.roll===x,aria:"Rolled "+x})).join("")}</div>
+  <div class="foot">${btn("nomove","","Skip my guess",{cls:"link"})}${btn("fixing","1","I'm somewhere else",{cls:"link"})}</div></section>
+  <section class="panel">${house({pos,pulled,plan,best:o.room,act:"at"})}</section>`;
+}
+function fixStep(){
+  const hall=U.fixing==="hall",near=U.near;
+  return `<section class="panel"><p class="say">Where's your pawn?</p><p class="why">${hall?near===undefined?"Tap the room you're closest to.":`How many steps from the ${CARDS[near]}?`:"Tap your room on the map, or say you're in the hallway."}</p>
+  ${near!==undefined?`<div class="pad">${[1,2,3,4,5,6,7,8,9,10,11,12].map(x=>btn("hallsteps",x,x)).join("")}</div>`:`<div class="chips">${btn("fixing",hall?"1":"hall",hall?"I'm in a room":"I'm in the hallway")}${G.pawn===null?"":btn("fixstart","","At my start space")}</div>`}
+  <div class="foot">${btn("fixing","","Cancel",{cls:"link"})}</div></section><section class="panel">${house({pos:null,best:near,act:hall?"near":"fixroom"})}</section>`;
+}
+function showers(asker,cards){ /* who could answer, in order; stops at you if you must show */
+  const n=G.players.length,l=[];
+  for(let s=1;s<n;s++){const p=(asker+s)%n;
+    if(p===G.me){if(cards.some(c=>G.mine.includes(c))){l.push(p);return {l,nobody:false}}}else l.push(p)}
+  return {l,nobody:true};
+}
+function guessStep(){
+  const r=U.at;
+  if(!C)return `<section class="panel"><p class="say">Thinking…</p></section>`;
+  const opts=C.byRoom[r].slice(0,3),top=opts[0],pick=U.pick||top.cards,same=pick.every((c,i)=>c===top.cards[i]);
+  const g=C.byRoom[r].find(x=>x.cards.every((c,i)=>c===pick[i]));
+  const known=pick.filter(c=>G.mine.includes(c)),w=showers(G.me,[]);
+  let why=`This should settle about ${pct(g.share)} of what's left. There's a ${pct(g.none)} chance nobody can answer.`;
+  if(known.length)why+=` You hold ${known.map(the).join(" and ")} on purpose${known.length<3?", so any card you see is about the rest":""}. Don't let on.`;
+  return `<section class="panel"><h3>${same?"Say this":"Your guess"}</h3><p class="say">${speech(pick)}</p><p class="why">${why}</p>
+  <h3>Who showed you a card?</h3><div class="chips">${w.l.map(p=>btn("ishow",p,esc(G.players[p].name),{on:U.shower===p})).join("")}${btn("ishow",-1,"Nobody")}</div>
+  ${U.shower>=0?`<h3>Which card?</h3><div class="chips">${pick.map(c=>{const no=!(A.can[c]&(1<<U.shower));return btn("iseen",c,CARDS[c],{off:no})}).join("")}</div>`:""}
+  </section><section class="panel"><h3>Other good guesses in the ${CARDS[r]}</h3>
+  ${opts.map(x=>btn("pick",x.cards.join(),`${CARDS[x.cards[0]]}, ${CARDS[x.cards[1]]}<small>Settles about ${pct(x.share)}</small>`,{cls:"alt",on:x.cards.every((c,i)=>c===pick[i])})).join("")}
+  <details${U.own?" open":""}><summary>I asked something else</summary>${[0,1].map(k=>`<h3>${NAMES[k]}</h3><div class="chips">${IDS[k].map(c=>btn("own",c,CARDS[c],{on:pick[k]===c})).join("")}</div>`).join("")}</details>
+  <div class="foot">${btn("back","","Change room",{cls:"link"})}</div></section>`;
+}
+function rivalStep(p){
+  const c=U.c||[],full=[0,1,2].every(k=>c[k]!==undefined),name=esc(G.players[p].name);
+  let end="";
+  if(full){
+    const w=showers(p,c),adv=w.l.includes(G.me)&&A?showAdvice(G,p,c,A):[];
+    end=`${adv.length?`<div class="tip"><b>If it gets to you, show ${the(adv[0].card)}</b><p class="sm">${adv[0].why}</p></div>`:""}
+    <h3>Who showed ${name} a card?</h3><div class="chips">${w.l.map(q=>btn("rshow",q,q===G.me?"I did":esc(G.players[q].name),{on:U.shower===q})).join("")}${w.nobody?btn("rshow",-1,"Nobody"):""}</div>
+    ${U.shower===G.me?`<h3>Which card did you show?</h3><div class="chips">${adv.map((a,i)=>btn("rseen",a.card,CARDS[a.card],{cls:i?"":"best"})).join("")}</div>`:""}`;
+  }
+  return `<section class="panel"><p class="say">What did ${name} guess?</p>
+  ${[0,1,2].map(k=>`<h3>${NAMES[k]}</h3><div class="chips">${IDS[k].map(x=>btn("c",x,CARDS[x],{on:c[k]===x})).join("")}</div>`).join("")}
+  ${end}
+  <div class="foot">${btn("nomove","","Didn't guess",{cls:"link"})}${full?btn("racc","",`Accused this and was wrong`,{cls:"link"}):""}</div>
+  ${full?"":`<p class="dim sm">Pick all three cards to continue. If ${name} made a wrong accusation, pick those cards too.</p>`}</section>`;
+}
+function playView(){
+  const t=turnNow(),out=outPlayers(G),n=G.players.length;
+  if(U.won)return `<div class="panel" style="text-align:center"><p class="say">Case closed. You won!</p><p class="why">Solved in ${(x=>x+(x===1?" guess":" guesses"))(G.log.filter(x=>x.asker===G.me&&isGuess(x)).length)}.</p>${btn("again","","Play again, same table",{cls:"go"})}</div>`;
+  const body=out.has(t)?`<section class="panel"><p class="say">${t===G.me?"You're out of the running":nm(t)+" is out"}</p><p class="why">Out players still have to show cards. Tap another player above to log their turn.</p></section>`:t===G.me?(U.at!==undefined?guessStep():moveStep()):rivalStep(t);
+  return `<div class="bar"><h1>${t===G.me?"Your turn":nm(t)+"'s turn"}</h1>${btn("undo","","Undo",{off:!G.log.length})}</div>
+  ${caseStrip()}${news()}${accuseCard()}
+  <div class="order" role="group" aria-label="Whose turn is it?">${G.players.map((p,i)=>btn("turn",i,nm(i),{on:i===t,cls:out.has(i)?"out":""})).join("")}</div>
+  <div class="play${t===G.me&&!out.has(t)?" two":""}">${body}</div>`;
+}
+
+/* ---------- notes, rivals, history ---------- */
+function notesView(){
+  const n=G.players.length,cols=[n,...G.players.map((_,i)=>i)];
+  const cell=(c,h)=>{
+    const p=A.grid[c][h],e=h===n?"env ":"";
+    if(A.can[c]===1<<h)return `<span class="${e}has" aria-label="${h===n?"in the envelope":"has it"}">✓</span>`;
+    if(!(A.can[c]&(1<<h)))return '<span class="h0" aria-label="no">–</span>';
+    return `<span class="h${p<.2?1:p<.45?2:p<.7?3:4}">${pct(p)}</span>`;
+  };
+  return `<div class="bar"><h1>Notes</h1></div><p class="dim" style="margin-bottom:12px">Filled in for you. A tick is certain, a dash is ruled out, and a percentage is how likely that holder is.</p>
+  <div class="scroll"><table><thead><tr><th>Card</th>${cols.map(h=>`<th scope="col">${h===n?"Envelope":nm(h)}</th>`).join("")}</tr></thead><tbody>${CATS.map(([cat],k)=>`<tr class="sec"><th colspan="${n+2}">${cat}</th></tr>`+IDS[k].map(c=>`<tr${owner(c)>=0?' class="done"':""}><th scope="row">${CARDS[c]}${G.table.includes(c)?" (face up)":""}</th>${cols.map(h=>`<td>${cell(c,h)}</td>`).join("")}</tr>`).join("")).join("")}</tbody></table></div>`;
+}
+const heat=r=>r.next>=.35?2:r.next>=.12?1:0;
+function rivalsView(){
+  if(!C)return `<div class="bar"><h1>Rivals</h1></div><p>Thinking…</p>`;
+  const n=G.players.length;
+  return `<div class="bar"><h1>Rivals</h1></div><p class="dim" style="margin-bottom:12px">How close each player could be, judging by what they've seen. ${G.rivals==="casual"?"You said this table plays casually, so the risk is scaled down.":"This assumes they take careful notes."}</p>
+  <div class="rows">${C.R.map(r=>{
+    const has=CARDS.filter((_,c)=>A.can[c]===1<<r.q),h=heat(r);
+    return `<div class="row"><div><b>${esc(G.players[r.q].name)}</b>, <span class="tag${h?" hot":""}">${r.out?"out of the game":["still searching","getting close","could win next turn"][h]}</span>
+    ${r.out?"":`<div class="meter${h?" hot":""}"><i style="width:${r.next*100}%"></i></div><p class="sm dim">${pct(r.next)} chance of winning on their next turn. About ${plural(Math.max(1,Math.round(r.theories)),"theory").replace("theorys","theories")} left for them.</p>`}
+    <p class="sm" style="margin-top:4px">${has.length} of ${G.players[r.q].size} cards found${has.length?": "+has.join(", "):""}</p></div></div>`}).join("")}</div>`;
+}
+const tcache={};
+function theoriesAt(k){
+  const g={...G,log:G.log.slice(0,k)},key=JSON.stringify([g.players.map(p=>p.size),g.me,g.mine,g.table,g.log]);
+  if(tcache[key]===undefined){const r=countDeals(makeModel(g,false)),n=G.players.length;tcache[key]=r?[0,1,2].reduce((a,t)=>a*envCount(r.can,n,t),1):0}
+  return tcache[key];
+}
+function historyView(){
+  const v=[...Array(G.log.length+1)].map((_,i)=>theoriesAt(i)),sel=U.bar??v.length-1,max=v[0]||1;
+  const line=t=>t.k==="acc"?["Wrong accusation: "+t.cards.map(c=>CARDS[c]).join(", "),"Out of the running"]:t.k?["No guess",""]
+    :[t.cards.map(c=>CARDS[c]).join(", "),t.shower<0?"Nobody could show a card":`${nm(t.shower)} showed ${t.seen>=0?the(t.seen):"a card"}`];
+  return `<div class="bar"><h1>History</h1></div>
+  <div class="panel"><h3>Theories left after each turn</h3><div class="bars">${v.map((x,i)=>btn("bar",i,`<i style="height:${x/max*100}%"></i>`,{on:i===sel,aria:`Turn ${i}: ${x} left`})).join("")}</div>
+  <p class="sm" style="margin-top:10px" role="status">${sel?`After turn ${sel}: ${v[sel]} left, ${v[sel-1]-v[sel]} ruled out by that turn.`:`At the start: ${v[0]} left, from your own cards.`}</p></div>
+  <h2>Turns</h2><div class="rows">${G.log.map((t,i)=>{const [a,b]=line(t);return `<div class="row"><div><b>${i+1}. ${nm(t.asker)}</b><p>${a}</p>${b?`<p class="sm dim">${b}</p>`:""}</div>${btn("del",i,"✕",{cls:"x",aria:"Remove turn "+(i+1)})}</div>`}).reverse().join("")||'<div class="row">No turns yet. Log the first one from Play.</div>'}</div>
+  <h2>This game</h2><div class="chips">${btn("edit","","Edit players, cards and rules")}${btn("newgame","","New game")}</div>${themeSeg()}`;
+}
+
+/* ---------- setup ---------- */
+const seg=(act,cur,list)=>`<div class="seg" role="group">${list.map(([v,t])=>btn(act,v,t,{on:String(cur)===String(v)})).join("")}</div>`;
+let themeNow="auto";try{themeNow=localStorage.getItem("clueTheme")||"auto"}catch(e){}
+const themeSeg=()=>`<h2>Appearance</h2>${seg("theme",themeNow,[["auto","Auto"],["light","Light"],["dark","Dark"]])}`;
+function deal(){const n=G.players.length,left=18-G.table.length;G.players.forEach((p,i)=>p.size=Math.floor(left/n)+(i<left%n?1:0))}
+function checkSetup(){
+  const total=G.players.reduce((a,p)=>a+p.size,0)+G.table.length,need=G.players[G.me].size;
+  if(total!==18)return `Hands plus face-up cards should add up to 18. Right now that's ${total}.`;
+  if(G.mine.length!==need)return `You're set to hold ${need} cards, and ${G.mine.length} ${G.mine.length===1?"is":"are"} marked.`;
+  if(G.mine.some(c=>G.table.includes(c)))return "A card can't be both in your hand and face up.";
+  return "";
+}
+function setupView(){
+  const live=G.log.length>0,cards=key=>CATS.map(([cat],k)=>`<h3>${cat}</h3><div class="chips">${IDS[k].map(c=>btn(key,c,CARDS[c],{on:G[key].includes(c)})).join("")}</div>`).join("");
+  return `<div class="setup"><h1>Clue Solver</h1><p class="dim" style="margin-top:8px">Your coach for Clue and Cluedo. It tells you where to go, what to guess, what to show and when to accuse.</p>
+  <h2>Who's playing?</h2><p class="dim sm" style="margin-bottom:10px">List everyone clockwise, including you, with the number of cards each was dealt.</p>
+  <div class="rows">${G.players.map((p,i)=>`<div class="row"><div><input data-name="${i}" aria-label="Player ${i+1} name" value="${esc(p.name)}"></div><div class="step" style="flex:none">${btn("size",i+",-1","−",{aria:"Fewer cards for "+esc(p.name)})}<output>${p.size}</output>${btn("size",i+",1","+",{aria:"More cards for "+esc(p.name)})}</div></div>`).join("")}</div>
+  ${live?"":`<div class="chips" style="margin-top:10px">${btn("addp","","Add player",{off:G.players.length>5})}${btn("delp","","Remove last",{off:G.players.length<3})}</div>`}
+  <h3>Which one is you?</h3><div class="chips">${G.players.map((p,i)=>btn("me",i,esc(p.name),{on:G.me===i})).join("")}</div>
+  <h3>Who goes first?</h3><div class="chips">${G.players.map((p,i)=>btn("first",i,esc(p.name),{on:G.first===i})).join("")}</div>
+  <h3>Which pawn is yours?</h3><p class="dim sm" style="margin-bottom:8px">Used to track where you are and spot when someone pulls you into a room.</p><div class="chips">${IDS[0].map(c=>btn("pawn",c,CARDS[c],{on:G.pawn===c})).join("")}</div>
+  <h2>Your cards</h2><p class="dim sm">${G.mine.length} of ${G.players[G.me].size} marked</p>${cards("mine")}
+  <details${G.table.length?" open":""}><summary>Some cards are face up on the table</summary>${cards("table")}</details>
+  <h2>Your table</h2>
+  <h3>How many dice?</h3>${seg("dice",G.dice,[[2,"Two dice"],[1,"One die"]])}
+  <h3>Which board?</h3>${seg("board",G.board,[["classic","Classic layout"],["other","A different one"]])}<p class="dim sm" style="margin-top:6px">${G.board==="classic"?"Classic has the Study top left, the Kitchen bottom right, and stairs in the middle. The coach counts the steps for you.":"You'll tap the rooms you can reach, and the coach will pick the best."}</p>
+  <h3>How good are the others?</h3>${seg("rivals",G.rivals,[["careful","Take careful notes"],["casual","Play casually"]])}
+  <h3>Do they bluff?</h3>${seg("straight",G.straight,[["false","Sometimes, or not sure"],["true","Never"]])}<p class="dim sm" style="margin-top:6px">${G.straight?"The odds will treat a card someone asks about as less likely to be theirs. Switch this off if you catch anyone bluffing.":"The odds won't read anything into which cards people ask about."}</p>
+  ${U.err?`<p class="err" role="alert">${U.err}</p>`:""}<div style="margin-top:20px">${btn("start","",live?"Save and go back":"Start the game",{cls:"go"})}</div>
+  ${themeSeg()}
+  <h2>Questions</h2>
+  <h3>Is it free?</h3><p>Yes. There's no account and nothing to install.</p>
+  <h3>Where is my game saved?</h3><p>Only in your browser, on this device.</p>
+  <h3>How does it work out the odds?</h3><p>It counts every way the cards could have been dealt that fits what you've logged, then picks the move and guess that should narrow it down fastest.</p>
+  <p class="dim sm" style="margin-top:24px">Unofficial fan-made tool. Not affiliated with or endorsed by Hasbro. Clue and Cluedo are trademarks of their owner.</p></div>`;
+}
+
+/* ---------- drawing ---------- */
+function draw(){
+  const a=document.activeElement,k=a&&a.dataset&&a.dataset.act!==undefined?[a.dataset.act,a.dataset.v]:null;
+  document.body.classList.toggle("on",G.started);$("tabs").hidden=!G.started;
+  $("app").innerHTML=!G.started?setupView():{play:playView,notes:notesView,rivals:rivalsView,history:historyView}[U.tab]();
+  document.querySelectorAll("[data-tab]").forEach(b=>b.dataset.tab===U.tab?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"));
+  $("hot").hidden=!(C&&C.R.some(r=>heat(r)>0));
+  if(k){const b=[...document.querySelectorAll("[data-act]")].find(x=>x.dataset.act===k[0]&&x.dataset.v===k[1]);if(b)b.focus({preventScroll:true})}
+}
+let tt;
+function toast(msg,undo){$("toast").innerHTML=msg?`<span>${msg}</span>${undo?btn("undo","","Undo"):""}`:"";clearTimeout(tt);if(msg)tt=setTimeout(()=>$("toast").innerHTML="",undo?2200:9000)}
+function theme(mode){themeNow=mode;if(mode==="auto")delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=mode;try{localStorage.setItem("clueTheme",mode)}catch(e){}}
+function ask(text,yes,then){$("dlg").innerHTML=`<p class="big" style="font-size:1.25rem">${text}</p><div class="pair"><button data-no>Cancel</button><button class="go" data-yes>${yes}</button></div>`;$("dlg").onclick=e=>{if(e.target.closest("[data-no]"))$("dlg").close();if(e.target.closest("[data-yes]")){$("dlg").close();then()}};$("dlg").showModal()}
+
+function add(t){
+  const was=A?A.can.slice():null,wasT=A?A.theories:0,n=G.players.length;
+  G.log.push(t);
+  if(!think()){
+    G.log.pop();const bad=suspectTurns({...G,log:[...G.log,t]}).filter(i=>i<G.log.length).slice(-3);think();draw();
+    toast("That can't be right with what's logged so far. "+(bad.length?`Check this entry, or turn ${bad.map(i=>i+1).join(" or ")} in History.`:"Check this entry and your own cards."));
+    return;
+  }
+  const list=[];
+  if(isGuess(t)&&t.asker===G.me&&t.shower<0)list.push("Nobody could answer, so any of those cards you don't hold is in the envelope.");
+  if(was)CARDS.forEach((c,i)=>{if(single(A.can[i])&&!single(was[i])){const o=owner(i);list.push(o===n?`<b>${c}</b> is in the envelope.`:`${esc(G.players[o].name)} has ${the(i)}.`)}
+    else if(was[i]&(1<<n)&&!(A.can[i]&(1<<n)))list.push(`${the(i)[0].toUpperCase()+the(i).slice(1)} is ruled out.`)});
+  if(wasT&&A.theories<wasT)list.push(`Theories left went from ${wasT} to ${A.theories}.`);
+  U={tab:"play",news:list.slice(0,7)};
+  save();draw();scrollTo(0,0);
+  toast(t.k==="acc"?`${nm(t.asker)} marked out.`:"Turn "+G.log.length+" logged.",true);
+}
+const act={
+  tab(){},
+  turn(v){U={tab:"play",turn:+v}},
+  roll(v){U.roll=U.roll===+v?undefined:+v;U.news=null},
+  at(v){U.at=+v;U.pick=undefined;U.shower=undefined;U.news=null;scrollTo(0,0)},
+  back(){U.at=undefined;U.pick=undefined;U.shower=undefined},
+  reach(v){U.reach=new Set(U.reach||[]);U.reach.has(+v)?U.reach.delete(+v):U.reach.add(+v)},
+  walked(v){const {pos}=whereAmI();add({asker:G.me,k:"move",pos:{sq:squareToward(pos,+v,U.roll)}});return 1},
+  nomove(){const t=turnNow();add({asker:t,k:"pass"});return 1},
+  fixing(v){U.fixing=v||undefined;U.near=undefined;if(!v&&!whereAmI().pos)U.fixing="1"},
+  fixroom(v){setPos({room:+v})},
+  fixstart(){setPos({sq:HALL.starts[G.pawn]})},
+  near(v){U.near=+v},
+  hallsteps(v){ /* a hallway square that many steps from the room, preferring one where it is the nearest room */
+    const w=walk({room:U.near});let best=null,bs=1e9;
+    for(const [s,d] of w.dist)if(d+1===+v){const st=walk({sq:s}).steps,closer=IDS[2].filter(r=>st[r]<+v).length;if(closer<bs){bs=closer;best=s}}
+    if(best!==null)setPos({sq:best})},
+  pick(v){U.pick=v.split(",").map(Number);U.shower=undefined},
+  own(v){const p=(U.pick||C.byRoom[U.at][0].cards).slice();p[CAT[+v]]=+v;U.pick=p;U.own=true;U.shower=undefined},
+  ishow(v){if(+v<0){add({asker:G.me,cards:U.pick||C.byRoom[U.at][0].cards,shower:-1,seen:-1});return 1}U.shower=+v},
+  iseen(v){add({asker:G.me,cards:U.pick||C.byRoom[U.at][0].cards,shower:U.shower,seen:+v});return 1},
+  c(v){U.c=(U.c||[]).slice();const k=CAT[+v];U.c[k]=U.c[k]===+v?undefined:+v;U.shower=undefined;U.news=null},
+  rshow(v){if(+v===G.me){U.shower=+v;return}add({asker:turnNow(),cards:U.c.slice(),shower:+v,seen:-1});return 1},
+  rseen(v){add({asker:turnNow(),cards:U.c.slice(),shower:G.me,seen:+v});return 1},
+  racc(){add({asker:turnNow(),k:"acc",cards:U.c.slice()});return 1},
+  won(){U.won=true;scrollTo(0,0)},
+  lost(){add({asker:G.me,k:"acc",cards:C.V.cards.slice()});return 1},
+  undo(){if(G.log.length){G.log.pop();G.fix=G.fix.filter(f=>f.at<=G.log.length);U={tab:U.tab};think();toast("Last turn removed.")}},
+  del(v){const l=G.log,f=G.fix;G.log=l.filter((_,i)=>i!==+v);G.fix=f.map(x=>x.at>+v?{...x,at:x.at-1}:x);if(!think()){G.log=l;G.fix=f;think();toast("Can't remove that one on its own. Later turns depend on it.")}else{U={tab:"history"};toast("Turn removed.")}},
+  bar(v){U.bar=+v},
+  edit(){G.started=false;U={tab:"play"};scrollTo(0,0)},
+  newgame(){ask("Start a new game? This clears every turn you've logged.","New game",()=>{again();draw()})},
+  again(){again()},
+  theme(v){theme(v)},
+  size(v){const [i,d]=v.split(",").map(Number);G.players[i].size=Math.max(1,Math.min(17,G.players[i].size+d))},
+  addp(){G.players.push({name:"Player "+(G.players.length+1),size:0});deal()},
+  delp(){G.players.pop();G.me=Math.min(G.me,G.players.length-1);G.first=Math.min(G.first,G.players.length-1);deal()},
+  me(v){G.me=+v},first(v){G.first=+v},pawn(v){G.pawn=G.pawn===+v?null:+v},
+  mine(v){G.mine=G.mine.includes(+v)?G.mine.filter(x=>x!==+v):[...G.mine,+v];G.table=G.table.filter(x=>x!==+v)},
+  table(v){G.table=G.table.includes(+v)?G.table.filter(x=>x!==+v):[...G.table,+v];G.mine=G.mine.filter(x=>x!==+v);deal()},
+  dice(v){G.dice=+v},board(v){G.board=v},rivals(v){G.rivals=v},straight(v){G.straight=v==="true"},
+  start(){U.err=checkSetup();if(U.err)return;if(!think()){U.err="Those cards don't fit the turns already logged. Check what's marked.";return}G.started=true;U={tab:"play"};scrollTo(0,0)}
+};
+function setPos(pos){G.fix=[...G.fix.filter(f=>f.at!==G.log.length),{at:G.log.length,pos}];U.fixing=U.near=U.roll=undefined}
+function again(){const o=G;G={...fresh(),players:o.players,me:o.me,first:o.first,pawn:o.pawn,dice:o.dice,board:o.board,rivals:o.rivals,straight:o.straight};deal();U={tab:"play"};scrollTo(0,0)}
+
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.tab){U={...U,tab:b.dataset.tab,bar:undefined};draw();scrollTo(0,0);return}
+  const f=act[b.dataset.act];if(!f)return;
+  if(["start","size","mine","table","me"].includes(b.dataset.act)===false)U.err="";
+  if(!f(b.dataset.v)){save();draw()}
+});
+document.addEventListener("change",e=>{const i=e.target.dataset.name;if(i!==undefined){G.players[i].name=e.target.value.trim()||"Player "+(+i+1);save();draw()}});
+theme(themeNow);
+if(G.started&&!think()){G.started=false}
+draw();
+</script>
+</body>
+</html>
