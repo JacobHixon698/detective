@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://clue.hixon.me/sitemap.xml
+Sitemap: https://detective.hixon.me/sitemap.xml
